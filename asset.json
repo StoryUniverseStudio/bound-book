@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "bound-book",
+  "title": "Bound book",
+  "description": "A leather-bound blank book for Blender that opens at any page, as a ledger, a calf-bound book, an old volume or a pocket book.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/bound-book",
+  "tags": [
+    "1700s",
+    "1800s",
+    "blank-book",
+    "book",
+    "leather",
+    "ledger",
+    "library",
+    "paper",
+    "stationery"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/calfskin": "1.0.0",
+      "StoryUniverseStudio/canvas": "1.0.1",
+      "StoryUniverseStudio/paper-rag": "1.0.0"
+    },
+    "build": {
+      "StoryUniverseStudio/calfskin": "1.0.0",
+      "StoryUniverseStudio/canvas": "1.0.1",
+      "StoryUniverseStudio/paper-rag": "1.0.0"
+    }
+  }
+}
