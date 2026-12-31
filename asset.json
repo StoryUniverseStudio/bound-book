@@ -1,38 +1,163 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "bound-book",
   "title": "Bound book",
   "description": "A leather-bound blank book for Blender that opens at any page, as a ledger, a calf-bound book, an old volume or a pocket book.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/bound-book",
-  "tags": [
-    "1700s",
-    "1800s",
-    "blank-book",
-    "book",
-    "leather",
-    "ledger",
-    "library",
-    "paper",
-    "stationery"
-  ],
+  "tags": ["1700s", "1800s", "blank-book", "book", "leather", "ledger", "library", "paper", "stationery"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "dependencies": {
-    "open": {
-      "StoryUniverseStudio/calfskin": "1.0.0",
-      "StoryUniverseStudio/canvas": "1.0.1",
-      "StoryUniverseStudio/paper-rag": "1.0.0"
+  "blender": {"tested": "5.3"},
+  "dependencies": {"open": {"StoryUniverseStudio/calfskin": "1.0.1", "StoryUniverseStudio/canvas": "1.0.2", "StoryUniverseStudio/paper-rag": "1.0.1"}},
+  "presets": [
+    {"id": "ledger-closed", "name": "Ledger, closed", "offer": {"kind": "object", "name": "Ledger"}, "settings": {}},
+    {
+      "id": "ledger-open",
+      "name": "Ledger, open",
+      "offer": {"kind": "object", "name": "Ledger"},
+      "settings": {"Opening": 3.141592653589793, "Open at": 0.35}
     },
-    "build": {
-      "StoryUniverseStudio/calfskin": "1.0.0",
-      "StoryUniverseStudio/canvas": "1.0.1",
-      "StoryUniverseStudio/paper-rag": "1.0.0"
+    {"id": "calf-book-closed", "name": "Calf book, closed", "offer": {"kind": "object", "name": "Calf book"}, "settings": {}},
+    {
+      "id": "calf-book-open",
+      "name": "Calf book, open",
+      "offer": {"kind": "object", "name": "Calf book"},
+      "settings": {"Opening": 3.141592653589793, "Open at": 0.45}
+    },
+    {"id": "old-volume-closed", "name": "Old volume, closed", "offer": {"kind": "object", "name": "Old volume"}, "settings": {}},
+    {"id": "pocket-book-closed", "name": "Pocket book, closed", "offer": {"kind": "object", "name": "Pocket book"}, "settings": {}}
+  ],
+  "movement": [
+    {
+      "offer": {"kind": "node_group", "name": "Bound book"},
+      "setting": "Opening",
+      "kind": "shape",
+      "about": "The cover turns and the pages bend"
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Bound book",
+        "kind": "node_group",
+        "file": "Bound book.blend",
+        "settings": [
+          {
+            "name": "Opening",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 3.14159,
+            "description": "0 is closed, and 180 degrees lies flat"
+          },
+          {
+            "name": "Open at",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Which page. 0 is the front cover and 1 is the back"
+          },
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.2, "min": 0.04, "max": 0.6, "description": "Of a page"},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.32, "min": 0.05, "max": 0.9, "description": "Of a page"},
+          {
+            "name": "Thickness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.024,
+            "min": 0.003,
+            "max": 0.2,
+            "description": "Of all the pages together"
+          },
+          {"name": "Leaves", "type": "integer", "default": 150, "min": 8, "max": 700, "description": "How many show at the edges"},
+          {
+            "name": "Rough edges",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "From neatly trimmed to handmade"
+          },
+          {
+            "name": "Curl",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Lifts the corners of the open pages"
+          },
+          {
+            "name": "Board",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0032,
+            "min": 0.001,
+            "max": 0.012,
+            "description": "Thickness of the covers"
+          },
+          {
+            "name": "Overhang",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0035,
+            "min": 0.0,
+            "max": 0.015,
+            "description": "How far the covers reach past the pages"
+          },
+          {"name": "Roundness", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0, "description": "Of the spine"},
+          {"name": "Raised bands", "type": "integer", "default": 5, "min": 0, "max": 9, "description": "Ridges across the spine"},
+          {"name": "Band height", "type": "number", "unit": "m", "default": 0.0018, "min": 0.0, "max": 0.006},
+          {
+            "name": "Pressed lines",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "A border pressed into the covers"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different book for each number"},
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed edges, corners and bands"
+          },
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.4, "min": 0.0, "max": 1.0},
+          {
+            "name": "Warp",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Bent covers and wavy pages"
+          }
+        ],
+        "slots": ["Leather", "Left page", "Right page", "Edges", "Endpapers", "Thread"],
+        "attributes": ["UVMap", "cavity", "crease", "edge", "grime", "tone", "wear"]
+      },
+      {"name": "Calf book", "kind": "object", "file": "Bound book.blend"},
+      {"name": "Ledger", "kind": "object", "file": "Bound book.blend"},
+      {"name": "Old volume", "kind": "object", "file": "Bound book.blend"},
+      {"name": "Pocket book", "kind": "object", "file": "Bound book.blend"}
+    ]
   }
 }

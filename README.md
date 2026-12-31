@@ -21,7 +21,7 @@ git clone https://github.com/StoryUniverseStudio/bound-book
 python3 asset-format/asset_tool.py fetch bound-book
 ```
 
-Then append one of these objects from the file you need:
+These are the common ones:
 
 | Object | Closed or open size | Cover |
 |---|---|---|
@@ -32,12 +32,17 @@ Then append one of these objects from the file you need:
 | Old volume, closed | 13 × 20 cm, 3 cm thick | Worn, cracked calf |
 | Pocket book, closed | 10 × 17 cm, 2 cm thick | Sprinkled calf |
 
-| File | For | Faces in each book |
+| Level | For | Faces in each book |
 |---|---|---|
-| `<object> - Hero.blend`, without the comma | Close-ups | About 700,000 to 790,000 |
-| `Bound book - Standard.blend` | Normal shots | About 50,000 |
-| `Bound book - Background.blend` | Filling a scene | 282 |
-| `Bound book.blend` | Changing the books, or posing them | Adjustable |
+| Hero | Close-ups | About 700,000 to 790,000 |
+| Standard | Normal shots | About 50,000 |
+| Background | Filling a scene | 282 |
+
+The open ones, and any other pose, are settings on the four books in `Bound book.blend`. All six are `presets` in [asset.json](asset.json). To make one into a finished shape, get [Asset format](https://github.com/StoryUniverseStudio/asset-format) and run:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "ledger-closed:Hero"
+```
 
 The bottom of each book is at table level. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -78,13 +83,9 @@ It follows the usual leather binding of the 1700s and early 1800s. The bands, jo
 | Pages | [Rag paper](https://github.com/StoryUniverseStudio/paper-rag) |
 | Sewing at the ends of the spine | Linen thread, from [Canvas](https://github.com/StoryUniverseStudio/canvas) |
 
-## Rebuilding it
+## Changing the design
 
-`python3 asset-format/asset_tool.py fetch bound-book --build` gets everything needed. Then, from this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -115,4 +116,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version
